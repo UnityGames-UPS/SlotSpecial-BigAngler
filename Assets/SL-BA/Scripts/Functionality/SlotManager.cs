@@ -357,6 +357,7 @@ public class SlotManager : MonoBehaviour
         if (socketManager.resultData.payload.prizeWheelTriggered)
         {
             isBonus = true;
+            uiManager.SetAutoSpinStopButtonInteractable(false); // features can't be cut short; re-enabled once back to normal spins
             yield return PlayBonusSymbolAnimation();
             bonusWheelManager.InitializeSliceValues(socketManager.resultData.payload.prizeWheelSlices);
             yield return bonusWheelManager.PlayBonusWheel(socketManager.resultData.payload.prizeWheelResult, isInFreeSpins);
@@ -400,9 +401,11 @@ public class SlotManager : MonoBehaviour
         // After this spin's own wins: free spins overwrite resultData. _isSpinning stays true throughout so autospin waits.
         if (payload.pendingFreeGamesChoice)
         {
+            uiManager.SetAutoSpinStopButtonInteractable(false); // stays off through every free spin (they exit above)
             yield return PlayFreeGames(payload.freeGamesOptions);
         }
 
+        uiManager.SetAutoSpinStopButtonInteractable(true);
         _isSpinning = false;
         uiManager.SetSpinButtonReady();
     }
@@ -418,6 +421,7 @@ public class SlotManager : MonoBehaviour
         {
             uiManager.HideFreeSpinBetweenSpinsPlaceholder(); // stop button for this spin
             yield return TweenRoutine();
+            freeSpinManager.ResumePausedFreeGames();
             Payload payload = socketManager.resultData.payload;
             if (payload.pendingFreeGamesChoice) yield return ChooseFreeGames(payload.freeGamesOptions); // retrigger: pick again
             else if (payload.freeGames.spinsRemaining > 0) yield return new WaitForSeconds(freeSpinDelay);
@@ -444,6 +448,7 @@ public class SlotManager : MonoBehaviour
         FreeGamesResult freeGames = socketManager.resultData.payload.freeGames;
         _scatterId = freeGames.optionChosen.scatterSymbolId;
         if (!isInFreeSpins) uiManager.UpdateWin(0); // a retrigger keeps the running total
+        else freeSpinManager.PauseForRetrigger(); // counter returns to this set after the new one
         yield return freeSpinManager.PlayEnter(freeGames);
         if (!_isAutoSpin) yield return bonusWheelManager.WaitForStart();
     }

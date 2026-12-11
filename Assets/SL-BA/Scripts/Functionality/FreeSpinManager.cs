@@ -43,6 +43,9 @@ public class FreeSpinManager : MonoBehaviour
     internal int ChosenIndex { get; private set; } = -1;
 
     private Sprite _baseBackground;
+    private readonly Stack<int> _pausedTotals = new Stack<int>(); // totals of free games paused by a retrigger, innermost last
+    private int _shownTotal, _spinsLeft;  // the set on screen, and its spins not yet played (counted here)
+    private int _resumeRemaining = -1;    // the paused set's remaining count, shown once this spin's features finish
     private RectTransform[] _cards;
     private Vector2[] _cardRest;
     private bool _awaitingChoice;
@@ -109,7 +112,8 @@ public class FreeSpinManager : MonoBehaviour
         selectPanel.SetActive(false);
         background.sprite = freeGamesBackground;
         counterRoot.SetActive(true);
-        UpdateCounter(fg);
+        SetCounter(fg.spinsRemaining, fg.totalSpins);
+        _spinsLeft = fg.spinsRemaining;
 
         yield return new WaitUntil(() => done);
         transition.gameObject.SetActive(false);
@@ -119,13 +123,39 @@ public class FreeSpinManager : MonoBehaviour
     {
         // A retrigger spin reports 0 remaining while the new pick is pending; total - completed is what's really left.
         int remaining = fg.spinsRemaining > 0 ? fg.spinsRemaining : fg.totalFreeGamesCount - fg.completedFreeGamesCount;
+        if (_pausedTotals.Count > 0 && --_spinsLeft <= 0)
+        {
+            // Last spin of a retriggered set: show it finished (0 of 4); the paused set comes back after this spin's features.
+            _resumeRemaining = remaining;
+            SetCounter(0, _shownTotal);
+            return;
+        }
+        SetCounter(remaining, fg.totalSpins);
+    }
+
+    internal void PauseForRetrigger() => _pausedTotals.Push(_shownTotal);
+
+    // After a retriggered set's last spin (and its wheel/fishing): back to the paused set, e.g. 6 of 12.
+    internal void ResumePausedFreeGames()
+    {
+        if (_resumeRemaining < 0) return;
+        SetCounter(_resumeRemaining, _pausedTotals.Pop());
+        _spinsLeft = _resumeRemaining;
+        _resumeRemaining = -1;
+    }
+
+    private void SetCounter(int remaining, int total)
+    {
+        _shownTotal = total;
         remainingText.text = UIManager.ToSpriteString(remaining);
-        totalText.text = UIManager.ToSpriteString(fg.totalSpins);
+        totalText.text = UIManager.ToSpriteString(total);
     }
 
     // BIG WIN + TOTAL WIN popup, then a hard cut back to the base game.
     internal IEnumerator PlayExit(double totalWin, int choiceIndex)
     {
+        _pausedTotals.Clear();
+        _resumeRemaining = -1;
         yield return PlayTotalWin(totalWin, totalWinPanelSprites[choiceIndex], true);
         yield return new WaitForSeconds(1f); // the free-games screen lingers a beat before the cut
         counterRoot.SetActive(false);
