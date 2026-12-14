@@ -51,6 +51,7 @@ public class SlotManager : MonoBehaviour
     // Every landed scatter of the chosen option pays during free games; -1 matches nothing.
     private int _scatterId = -1; // from the latest BONUS reply; retrigger spins come back without optionChosen
     private int ScatterId => isInFreeSpins ? _scatterId : -1;
+    private readonly Stack<int> _pausedScatterIds = new Stack<int>(); // scatter of each free-games set paused by a retrigger
 
 
     internal bool SocketConnected = false;
@@ -421,13 +422,14 @@ public class SlotManager : MonoBehaviour
         {
             uiManager.HideFreeSpinBetweenSpinsPlaceholder(); // stop button for this spin
             yield return TweenRoutine();
-            freeSpinManager.ResumePausedFreeGames();
+            if (freeSpinManager.ResumePausedFreeGames()) _scatterId = _pausedScatterIds.Pop(); // resumed set pays on its own scatter again
             Payload payload = socketManager.resultData.payload;
             if (payload.pendingFreeGamesChoice) yield return ChooseFreeGames(payload.freeGamesOptions); // retrigger: pick again
             else if (payload.freeGames.spinsRemaining > 0) yield return new WaitForSeconds(freeSpinDelay);
             freeGames = socketManager.resultData.payload.freeGames; // after a pick, this is the BONUS reply with the new count
         }
         isInFreeSpins = false;
+        _pausedScatterIds.Clear();
 
         uiManager.HideStartButton();
         // The last free spin comes back without optionChosen; ChosenIndex is the same index we sent as choiceIndex.
@@ -446,6 +448,7 @@ public class SlotManager : MonoBehaviour
         yield return new WaitUntil(() => socketManager.isResultdone);
 
         FreeGamesResult freeGames = socketManager.resultData.payload.freeGames;
+        if (isInFreeSpins) _pausedScatterIds.Push(_scatterId); // retrigger: remember the set being paused
         _scatterId = freeGames.optionChosen.scatterSymbolId;
         if (!isInFreeSpins) uiManager.UpdateWin(0); // a retrigger keeps the running total
         else freeSpinManager.PauseForRetrigger(); // counter returns to this set after the new one

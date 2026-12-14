@@ -40283,7 +40283,7 @@ MonoBehaviour:
   goldPrize: {fileID: 790008639}
   silverPrize: {fileID: 459999181}
   progressiveResult: {fileID: 1957140550}
-  progressiveResultTitle: {fileID: 2120071439}
+  progressiveResultTitle: {fileID: 152331545}
   progressiveResultBand: {fileID: 2120071438}
   progressiveResultValue: {fileID: 351282807}
   progressiveBubbles:
@@ -40291,8 +40291,14 @@ MonoBehaviour:
   - {fileID: 309075470}
   progressiveParticles: {fileID: 1791010310}
   progressiveResultRays: {fileID: 1027296257}
-  progressiveTitleSprites: []
-  progressiveBandSprites: []
+  progressiveTitleSprites:
+  - {fileID: 6655782192440840734, guid: fe02ed9ebf25b45c0938ca50eb092625, type: 3}
+  - {fileID: -6801651392304880113, guid: 33e4ab098852649c88b0c915ed8f4b2b, type: 3}
+  - {fileID: 4334146812856369129, guid: 1978cb73e83994f4891e9019afd7145e, type: 3}
+  progressiveBandSprites:
+  - {fileID: 7815720787089590755, guid: d0d99bd9755c54540bcf650c4c8b9088, type: 3}
+  - {fileID: 6343965859828386185, guid: 39e8342c89531490ab55e6fbef07c43e, type: 3}
+  - {fileID: -7587990823027602669, guid: 019848558d462496899199347acc4520, type: 3}
   resultSlideOffset: 1100
   progressiveLandHold: 2
   progressiveFadeInDuration: 0.8

@@ -136,12 +136,13 @@ public class FreeSpinManager : MonoBehaviour
     internal void PauseForRetrigger() => _pausedTotals.Push(_shownTotal);
 
     // After a retriggered set's last spin (and its wheel/fishing): back to the paused set, e.g. 6 of 12.
-    internal void ResumePausedFreeGames()
+    internal bool ResumePausedFreeGames()
     {
-        if (_resumeRemaining < 0) return;
+        if (_resumeRemaining < 0) return false;
         SetCounter(_resumeRemaining, _pausedTotals.Pop());
         _spinsLeft = _resumeRemaining;
         _resumeRemaining = -1;
+        return true;
     }
 
     private void SetCounter(int remaining, int total)
