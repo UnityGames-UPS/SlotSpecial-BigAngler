@@ -117,7 +117,7 @@ public class WheelSlice
 {
     public string type { get; set; }   // "free_games", "fishing_bonus", "instant_win", "progressive"
     public double value { get; set; }  // only sent for instant_win / progressive
-    public int weight { get; set; }
+    public double weight { get; set; }
 }
 
 [Serializable]
@@ -131,7 +131,7 @@ public class FreeGames
 public class FreeGameOption
 {
     public int spins { get; set; }
-    public int scatterWeight { get; set; }
+    public double scatterWeight { get; set; }
     public int scatterSymbolId { get; set; }
     public double scatterValueMultiplier { get; set; }
 }
@@ -160,7 +160,7 @@ public class Symbol
 {
     public int id { get; set; }
     public string name { get; set; }
-    public List<int> multiplier { get; set; }
+    public List<double> multiplier { get; set; }
     public string description { get; set; } // "wild", "high", "mid", "low", "feature", "scatter"
 }
 
@@ -248,11 +248,11 @@ public class LineWin
     public List<MatchedPosition> matchedPositions =>
         positions?.ConvertAll(p => new MatchedPosition { row = p.position[0], col = p.position[1] }) ?? new List<MatchedPosition>();
     public List<int> symbolIds { get; set; }
-    public int basePayout { get; set; }
-    public int winInCredits { get; set; }
+    public double basePayout { get; set; }
+    public double winInCredits { get; set; }
     public double winInCash { get; set; }
     public int matchLength { get; set; }
-    public int lineMultiplier { get; set; }
+    public double lineMultiplier { get; set; }
 }
 
 [Serializable]
