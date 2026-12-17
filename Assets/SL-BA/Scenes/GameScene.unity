@@ -45002,7 +45002,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 77a48a0a7ad3e416bbec0af059204b41, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SocketIOManager
-  TestToken: ccb0410e3a404189bb429457612b92f8
+  TestToken: 69664699acb342bebd6b8ae89724bdff
   slotManager: {fileID: 67154276}
   _uiManager: {fileID: 65615876}
   JSManager: {fileID: 977003592}
@@ -50385,7 +50385,7 @@ MonoBehaviour:
     bottomLeft: {r: 1, g: 0.5019608, b: 0.09411765, a: 1}
     bottomRight: {r: 0.88235295, g: 0.1882353, b: 0.0627451, a: 1}
   m_fontColorGradientPreset: {fileID: 0}
-  m_spriteAsset: {fileID: 0}
+  m_spriteAsset: {fileID: 11400000, guid: 2229d52edb7944fa6b8414c125c1b660, type: 2}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
   m_TextStyleHashCode: -1183493901
@@ -55766,8 +55766,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 37, y: 33}
-  m_SizeDelta: {x: 600, y: 182.5}
+  m_AnchoredPosition: {x: 37, y: 75}
+  m_SizeDelta: {x: 1052.38, y: 138.86}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2118259413
 MonoBehaviour:
@@ -55789,8 +55789,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: <sprite index="4"><sprite index="4"><sprite index="4"><sprite index="4"><sprite
-    index="4">
+  m_text: <sprite index="9"><sprite index="4"><sprite index="0"><sprite index="10"><sprite
+    index="9"><sprite index="1"><sprite index="0">
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2e498d1c8094910479dc3e1b768306a4, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 2e498d1c8094910479dc3e1b768306a4, type: 2}
@@ -55809,7 +55809,7 @@ MonoBehaviour:
     bottomLeft: {r: 1, g: 0.5019608, b: 0.09411765, a: 1}
     bottomRight: {r: 0.88235295, g: 0.1882353, b: 0.0627451, a: 1}
   m_fontColorGradientPreset: {fileID: 0}
-  m_spriteAsset: {fileID: 0}
+  m_spriteAsset: {fileID: 11400000, guid: 2229d52edb7944fa6b8414c125c1b660, type: 2}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
   m_TextStyleHashCode: -1183493901
@@ -55817,8 +55817,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 100
-  m_fontSizeBase: 100
+  m_fontSize: 115
+  m_fontSizeBase: 115
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 42
